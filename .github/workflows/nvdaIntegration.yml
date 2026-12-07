@@ -1,0 +1,48 @@
+name: NVDA integration
+
+# Checks the add-on against NVDA's real code for each supported NVDA version
+# (.github/nvda-versions.json), using a built NVDA source tree from bramd/prepare-nvda-source.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  load-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: set-matrix
+        run: echo "matrix=$(jq -c . .github/nvda-versions.json)" >> "$GITHUB_OUTPUT"
+
+  test:
+    name: NVDA ${{ matrix.name }}
+    needs: load-matrix
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.load-matrix.outputs.matrix).versions }}
+    steps:
+      - name: Checkout add-on
+        uses: actions/checkout@v7
+
+      - name: Prepare NVDA source
+        id: prepare
+        uses: bramd/prepare-nvda-source@v2
+        with:
+          nvda-ref: ${{ matrix.ref }}
+          path: ../nvda
+          github-token: ${{ github.token }}
+
+      - name: Run tests against NVDA
+        shell: cmd
+        env:
+          NVDA: ${{ steps.prepare.outputs.nvda-path }}
+        run: |
+          set PYTHONPATH=%NVDA%/source;%NVDA%/miscDeps/python
+          "%NVDA%/.venv/scripts/python.exe" -m unittest discover -v -s tests/nvda -t .

@@ -160,3 +160,8 @@ uv run pyright
 uv run python -m unittest discover -s tests
 uv run scons
 ```
+
+`tests/nvda` checks the add-on against NVDA's real code. It needs a built NVDA source tree, so it
+runs in CI (the "NVDA integration" workflow, using
+[prepare-nvda-source](https://github.com/bramd/prepare-nvda-source)) for each NVDA version in
+`.github/nvda-versions.json`, and is skipped elsewhere.

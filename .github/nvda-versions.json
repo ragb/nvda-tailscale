@@ -1,0 +1,6 @@
+{
+  "versions": [
+    { "name": "2026.1", "ref": "release-2026.1" },
+    { "name": "2026.3.1", "ref": "release-2026.3.1" }
+  ]
+}
