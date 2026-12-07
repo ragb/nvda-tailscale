@@ -10,11 +10,17 @@
 
 """The ONLY module that touches NVDA's private ``_remoteClient`` package.
 
-Nothing in NVDA is patched. Every NVDA symbol used here was verified in nvaccess/nvda at
-``release-2026.1`` and ``release-2026.3.1``:
+Every NVDA symbol used here was verified in nvaccess/nvda at ``release-2026.1`` and
+``release-2026.3.1``:
 
-- ``_remoteClient._remoteClient``, ``remoteRunning()``, ``initialize()`` (``__init__.py``);
-  ``initialize()`` is what the Remote settings panel calls (``gui/settingsDialogs.py:4194``).
+- ``_remoteClient._remoteClient``, ``remoteRunning()``, ``initialize()``, ``terminate()``
+  (``__init__.py``). They are what start-up, exit and the Remote settings panel call, each
+  looking the function up on the module (``core.py:938``, ``core.py:586``,
+  ``gui/settingsDialogs.py:4194-4196``). NVDA has no notification for Remote Access starting or
+  stopping, so :func:`watchRemoteAccess` wraps ``initialize`` and ``terminate``; this is the
+  only change made to NVDA, and it is undone by :func:`unwatchRemoteAccess`.
+- ``RemoteClient.menu`` (``client.py:67-69``), the ``wx.Menu`` that ``RemoteMenu.terminate``
+  destroys with everything in it (``menu.py:89-112``).
 - ``RemoteClient.connect(ConnectionInfo)`` (``client.py:208``), ``disconnect(_silent=)``
   (``client.py:267``), ``leaderTransport``/``followerTransport`` (``client.py:50-51``),
   ``isConnected()`` (``client.py:768``), ``isConnecting`` property (``client.py:785``).
@@ -41,6 +47,8 @@ from typing import Any
 import config
 from logHandler import log
 
+from .functionHooks import wrapFunction
+
 LOOPBACK_V4 = "127.0.0.1"
 LOOPBACK_V6 = "::1"
 
@@ -64,7 +72,7 @@ def selfCheck() -> str | None:
 	except ImportError as e:
 		return f"NVDA Remote Access module not found: {e}"
 	try:
-		for name in ("initialize", "remoteRunning"):
+		for name in ("initialize", "terminate", "remoteRunning"):
 			if not callable(getattr(rc, name, None)):
 				return f"_remoteClient.{name} missing"
 		if not hasattr(rc, "_remoteClient"):
@@ -117,6 +125,51 @@ def client() -> Any | None:
 		return _module()._remoteClient
 	except Exception:  # noqa: BLE001
 		return None
+
+
+def remoteMenu() -> Any | None:
+	"""NVDA's Remote Access menu (a ``wx.Menu`` in Tools), or ``None`` when it does not exist."""
+	return getattr(client(), "menu", None)
+
+
+_unwatch: list[Callable[[], None]] = []
+"""Undo functions for the wrapped ``initialize`` and ``terminate``; empty when not watching."""
+
+
+def watchRemoteAccess(
+	onStarted: Callable[[], None],
+	onStopping: Callable[[], None],
+	onStopped: Callable[[], None],
+) -> bool:
+	"""Call back when NVDA starts or stops Remote Access, on the thread that does it (the GUI).
+
+	``onStopping`` runs before NVDA tears Remote Access down, so items added to its menu can be
+	removed first. NVDA's functions always run; errors in the callbacks are only logged.
+
+	:return: ``False`` if NVDA's functions could not be wrapped.
+	"""
+	unwatchRemoteAccess()
+
+	def onError(e: BaseException) -> None:
+		log.error("Remote over Tailscale: error following Remote Access", exc_info=e)
+
+	try:
+		rc = _module()
+		_unwatch.append(wrapFunction(rc, "initialize", after=onStarted, onError=onError))
+		_unwatch.append(
+			wrapFunction(rc, "terminate", before=onStopping, after=onStopped, onError=onError)
+		)
+	except Exception:  # noqa: BLE001
+		log.exception("Remote over Tailscale: cannot follow Remote Access starting and stopping")
+		unwatchRemoteAccess()
+		return False
+	return True
+
+
+def unwatchRemoteAccess() -> None:
+	"""Undo :func:`watchRemoteAccess`."""
+	while _unwatch:
+		_unwatch.pop()()
 
 
 def _transportAddress(transport: Any) -> tuple[str, int] | None:

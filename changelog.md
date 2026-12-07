@@ -13,6 +13,14 @@
 * Set up tailnet policy warns when an existing rule that asks to accept still applies.
 * The Windows Firewall check now works, and a hung Tailscale no longer leaves threads behind.
 * Changing Tailscale addresses no longer restarts the whole session.
+* The add-on's menu moved into NVDA's Remote Access menu, as a Tailscale submenu next to
+  Connect and Disconnect, and is shown only while Remote Access is on. There is no Remote over
+  Tailscale submenu in Tools any more.
+* The help explains what Tailscale is and why to use the add-on rather than NVDA's own Connect
+  to a Tailscale address.
+* Installing on a computer without Tailscale now asks whether to install anyway.
+* Fixed: a computer allowing control stopped answering about 10 seconds after it was turned on,
+  so it never appeared in Connect to a Tailscale computer.
 
 ## 0.2.0
 

@@ -4,6 +4,14 @@ NVDA Remote Access directly between computers on your [Tailscale](https://tailsc
 tailnet: no relay server, no open ports, no keys to type. The tailnet policy decides who may
 control which computer.
 
+## What is Tailscale?
+
+Tailscale joins your computers into one private network, a tailnet, wherever they are: at home,
+at work or on a phone connection. Every computer signs in with an account (Google, Microsoft,
+GitHub and others), traffic between them is encrypted end to end, and nothing is opened to the
+internet. The tailnet policy, edited at login.tailscale.com, says who may reach what. It is free
+for personal use. See [tailscale.com](https://tailscale.com).
+
 ## Requirements
 
 * NVDA 2026.1 or later, with Remote Access turned on (the add-on offers to turn it on).
@@ -12,10 +20,12 @@ control which computer.
 
 ## Use
 
-Tools → Remote over Tailscale:
+The add-on's items are in the Tailscale submenu at the end of NVDA's Remote Access menu (NVDA
+menu → Tools → Remote Access → Tailscale). It is there only while Remote Access is on; turn it
+on in NVDA Settings → Remote Access.
 
 * **Connect to a Tailscale computer**: lists the computers you may control. Press Enter on one.
-  Disconnect from NVDA's Remote menu.
+  Disconnect with Disconnect at the top of the Remote Access menu.
 * **Allow control over Tailscale**: lets permitted people control this computer until you turn
   it off or NVDA restarts. You hear who connects and disconnects.
 * **Set up tailnet policy**: see below.
@@ -87,13 +97,26 @@ confirmation does not override one with it.
 * `autogroup:self` covers computers signed in as a person, not tagged ones.
 * Shared-in computers need a grant that names them. Callers behind subnet routers are refused.
 
+## Why not NVDA's own Connect?
+
+NVDA's Connect can already reach a computer by its Tailscale address: host on a port on one
+computer and connect to its `100.x` address with the key on the other. The add-on adds:
+
+* a list of the computers you may control, instead of typing addresses and keys;
+* admission by who you are on Tailscale, as the policy allows, instead of anyone who knows the
+  key;
+* an Allow/Deny prompt for the person at the computer, if the policy asks for it;
+* listening only on the Tailscale address; NVDA's host mode listens on every network the
+  computer is on;
+* a new key each time, never typed or shared.
+
 ## Security
 
 NVDA Remote Access normally meets on a relay server (or an open port in host mode), and anyone
 with the server and key can join; TLS certificates are trusted on first use. This add-on instead:
 
-* listens only on the computer's Tailscale address (port 6838); NVDA's relay server runs on
-  loopback only;
+* listens only on the computer's Tailscale address (port 6838). Behind it, the add-on runs
+  NVDA's own relay server bound to 127.0.0.1 and ::1, so only this computer can reach it;
 * identifies every caller with Tailscale (computer and user) and admits only those the policy
   grants, before any NVDA data is exchanged; connections from the computer itself are refused;
 * makes a new random channel key each time control is allowed, given only to admitted callers;

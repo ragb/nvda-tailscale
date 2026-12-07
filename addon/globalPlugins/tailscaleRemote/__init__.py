@@ -50,7 +50,11 @@ def _mainFrame() -> Any:
 
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
-	"""Adds Remote over Tailscale to the Tools menu, the Settings dialog and the gestures."""
+	"""Adds Remote over Tailscale to NVDA's Remote Access menu, the Settings dialog and the gestures.
+
+	The menu items exist only while NVDA Remote Access runs: NVDA creates its Remote Access menu
+	when Remote Access starts and destroys it, with everything in it, when Remote Access stops.
+	"""
 
 	scriptCategory = CATEGORY
 
@@ -58,9 +62,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		super().__init__()
 		self._inactiveReason: str | None = None
 		self.hosting: Hosting | None = None
-		self._menuItem: wx.MenuItem | None = None
+		self._remoteMenu: wx.Menu | None = None
+		"""NVDA's Remote Access menu the add-on's items are in, or ``None``."""
+		self._menuItems: list[wx.MenuItem] = []
+		"""The separator and the Tailscale submenu item the add-on added to that menu."""
+		self._boundIDs: list[int] = []
+		"""IDs of the submenu's items, whose handlers are bound on the system tray icon."""
 		self._allowItem: wx.MenuItem | None = None
-		self._connectItem: wx.MenuItem | None = None
+		self._hasLoggedNoMenu = False
 		self._target: ControllableComputer | None = None
 		if globalVars.appArgs.secure or isRunningOnSecureDesktop():
 			self._inactiveReason = "secure"
@@ -71,58 +80,129 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if problem is not None:
 			log.error(f"Remote over Tailscale disabled: {problem}")
 			self._inactiveReason = problem
-		else:
-			self.hosting = Hosting(onStatusChanged=self._onHostingStatusChanged)
-		wx.CallAfter(self._createMenu)
+			return
+		isWatching = nvdaRemoteBridge.watchRemoteAccess(
+			onStarted=self._onRemoteStarted,
+			onStopping=self._detachMenu,
+			onStopped=self._pokeHosting,
+		)
+		self.hosting = Hosting(
+			onStatusChanged=self._onHostingStatusChanged,
+			# Without the notifications, keep the menu in step on every poll.
+			onPoll=None if isWatching else self._syncMenu,
+		)
+		# Remote Access may already be running when the add-on is (re)loaded.
+		wx.CallAfter(self._syncMenu)
 
 	@override
 	def terminate(self) -> None:
+		nvdaRemoteBridge.unwatchRemoteAccess()
+		self._detachMenu()
 		unregisterSettingsPanel()
 		if self.hosting is not None:
 			self.hosting.terminate()
 			self.hosting = None
-		try:
-			if self._menuItem is not None:
-				_discard = _mainFrame().sysTrayIcon.toolsMenu.Remove(self._menuItem.Id)
-				self._menuItem.Destroy()
-		except (RuntimeError, AttributeError):
-			pass
-		self._menuItem = None
 		super().terminate()
 
 	# ------------------------------------------------------------------ menu
 
-	def _createMenu(self) -> None:
+	def _onRemoteStarted(self) -> None:
+		self._syncMenu()
+		self._pokeHosting()
+
+	def _pokeHosting(self) -> None:
+		if self.hosting is not None:
+			self.hosting.poke()
+
+	def _syncMenu(self) -> None:
+		"""Put the add-on's items in NVDA's current Remote Access menu, or remove them if it has none."""
+		current = nvdaRemoteBridge.remoteMenu() if self._inactiveReason is None else None
+		if current is None and self._inactiveReason is None and nvdaRemoteBridge.remoteEnabled():
+			if not self._hasLoggedNoMenu:
+				self._hasLoggedNoMenu = True
+				log.warning("Remote over Tailscale: Remote Access is running but has no menu to add to")
+		if current is self._remoteMenu:
+			return
+		self._detachMenu()
+		if current is not None:
+			self._attachMenu(current)
+
+	def _attachMenu(self, menu: wx.Menu) -> None:
+		"""Add a separator and the add-on's Tailscale submenu at the end of ``menu``."""
 		sysTray = _mainFrame().sysTrayIcon
-		menu = wx.Menu()
-		self._connectItem = menu.Append(
-			wx.ID_ANY,
-			# Translators: Menu item that opens the list of Tailscale computers.
-			_("&Connect to a Tailscale computer..."),
+		submenu = wx.Menu()
+
+		def add(item: wx.MenuItem, onChoose: Any) -> wx.MenuItem:
+			self._boundIDs.append(item.GetId())
+			sysTray.Bind(wx.EVT_MENU, lambda evt: onChoose(), item)
+			return item
+
+		add(
+			submenu.Append(
+				wx.ID_ANY,
+				# Translators: Menu item that opens the list of Tailscale computers.
+				_("&Connect to a Tailscale computer..."),
+			),
+			self.connectToComputer,
 		)
-		sysTray.Bind(wx.EVT_MENU, lambda evt: self.connectToComputer(), self._connectItem)
-		allowItem = menu.AppendCheckItem(
-			wx.ID_ANY,
-			# Translators: Checkable menu item allowing this computer to be controlled over Tailscale.
-			_("&Allow control over Tailscale"),
+		allowItem = add(
+			submenu.AppendCheckItem(
+				wx.ID_ANY,
+				# Translators: Checkable menu item allowing this computer to be controlled over Tailscale.
+				_("&Allow control over Tailscale"),
+			),
+			self.toggleAllowControl,
 		)
 		allowItem.Check(self._allowingNow())
 		self._allowItem = allowItem
-		sysTray.Bind(wx.EVT_MENU, lambda evt: self.toggleAllowControl(), allowItem)
-		policyItem = menu.Append(
-			wx.ID_ANY,
-			# Translators: Menu item that opens the tailnet policy setup.
-			_("Set up tailnet &policy..."),
+		add(
+			submenu.Append(
+				wx.ID_ANY,
+				# Translators: Menu item that opens the tailnet policy setup.
+				_("Set up tailnet &policy..."),
+			),
+			startPolicySetup,
 		)
-		sysTray.Bind(wx.EVT_MENU, lambda evt: startPolicySetup(), policyItem)
-		helpItem = menu.Append(
-			wx.ID_ANY,
-			# Translators: Menu item that opens the add-on help.
-			_("Tailscale Remote &help"),
+		add(
+			submenu.Append(
+				wx.ID_ANY,
+				# Translators: Menu item that opens the add-on help.
+				_("Remote over Tailscale &help"),
+			),
+			openHelp,
 		)
-		sysTray.Bind(wx.EVT_MENU, lambda evt: openHelp(), helpItem)
-		# Translators: Name of the add-on submenu in NVDA's Tools menu.
-		self._menuItem = sysTray.toolsMenu.AppendSubMenu(menu, _("Remote over &Tailscale"))
+		self._remoteMenu = menu
+		self._menuItems = [
+			menu.AppendSeparator(),
+			menu.AppendSubMenu(
+				submenu,
+				# Translators: Name of the add-on's submenu in NVDA's Remote Access menu.
+				_("&Tailscale"),
+			),
+		]
+
+	def _detachMenu(self) -> None:
+		"""Remove the add-on's items from NVDA's Remote Access menu, if they are there."""
+		menu = self._remoteMenu
+		items = self._menuItems
+		boundIDs = self._boundIDs
+		self._remoteMenu = None
+		self._menuItems = []
+		self._boundIDs = []
+		self._allowItem = None
+		if menu is None:
+			return
+		sysTray = _mainFrame().sysTrayIcon
+		for itemID in boundIDs:
+			_discard = sysTray.Unbind(wx.EVT_MENU, id=itemID)
+		for item in items:
+			try:
+				_discard = menu.Remove(item)
+				# Destroying the submenu's item destroys the submenu and its items too.
+				item.Destroy()
+			except RuntimeError:
+				# NVDA already destroyed its menu, and the items with it.
+				pass
 
 	def _allowingNow(self) -> bool:
 		"""Whether control is allowed right now, as shown by the menu item."""

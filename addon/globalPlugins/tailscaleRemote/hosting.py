@@ -127,9 +127,18 @@ def migrateConfig() -> None:
 class Hosting:
 	"""Owns the loopback server, the hosted follower session and the gatekeeper."""
 
-	def __init__(self, onStatusChanged: Callable[[], None] | None = None) -> None:
+	def __init__(
+		self,
+		onStatusChanged: Callable[[], None] | None = None,
+		onPoll: Callable[[], None] | None = None,
+	) -> None:
+		"""
+		:param onStatusChanged: Called on the GUI thread when :attr:`status` changes.
+		:param onPoll: Called on the GUI thread after each poll.
+		"""
 		super().__init__()
 		self._onStatusChanged = onStatusChanged
+		self._onPoll = onPoll
 		self.status = HostingStatus.OFF
 		self.reason: str = ""
 		self._server: nvdaRemoteBridge.LoopbackServer | None = None
@@ -190,6 +199,8 @@ class Hosting:
 	def _reconcile(self, state: TailscaleState | None) -> None:
 		if self._stopEvent.is_set():
 			return
+		if self._onPoll is not None:
+			self._onPoll()
 		if state is None or not self.isEnabled:
 			if self.status is not HostingStatus.OFF:
 				self._teardown()
