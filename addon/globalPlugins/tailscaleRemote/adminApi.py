@@ -185,7 +185,10 @@ class AdminClient:
 	"""One "Apply it for me" run. Holds the token only for the duration of :func:`apply`."""
 
 	def __init__(
-		self, token: str, transport: Transport = urllibTransport, userAgent: str = USER_AGENT
+		self,
+		token: str,
+		transport: Transport = urllibTransport,
+		userAgent: str = USER_AGENT,
 	) -> None:
 		super().__init__()
 		self._token = token.strip()

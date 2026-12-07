@@ -174,7 +174,9 @@ class Gatekeeper:
 			sock.settimeout(None)
 			try:
 				sock.setsockopt(
-					socket.SOL_SOCKET, getattr(socket, "SO_EXCLUSIVEADDRUSE", socket.SO_REUSEADDR), 1
+					socket.SOL_SOCKET,
+					getattr(socket, "SO_EXCLUSIVEADDRUSE", socket.SO_REUSEADDR),
+					1,
 				)
 				sock.bind((addr, self.port))
 				sock.listen(8)
@@ -390,7 +392,7 @@ class Gatekeeper:
 			if remaining <= 0:
 				if _endConsent(future, ConsentTimedOut()):
 					self._log.info(
-						f"Gatekeeper: consent timed out for {caller.userName} on {caller.machineName}"
+						f"Gatekeeper: consent timed out for {caller.userName} on {caller.machineName}",
 					)
 					_send(conn, type="nvts_refuse", reason=REFUSE_TIMEOUT)
 					return None

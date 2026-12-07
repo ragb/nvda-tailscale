@@ -20,7 +20,7 @@ class TestControllerGrant(unittest.TestCase):
 
 	def test_no_confirm(self):
 		self.assertEqual(
-			controllerGrant({CAPABILITY: [{"confirm": False}]}), ControllerGrant(shouldConfirm=False)
+			controllerGrant({CAPABILITY: [{"confirm": False}]}), ControllerGrant(shouldConfirm=False),
 		)
 
 	def test_merge_confirm_safest_wins(self):
@@ -31,7 +31,7 @@ class TestControllerGrant(unittest.TestCase):
 
 	def test_non_bool_confirm_is_safe(self):
 		self.assertEqual(
-			controllerGrant({CAPABILITY: [{"confirm": "no"}]}), ControllerGrant(shouldConfirm=True)
+			controllerGrant({CAPABILITY: [{"confirm": "no"}]}), ControllerGrant(shouldConfirm=True),
 		)
 
 	def test_unknown_role_ignored(self):

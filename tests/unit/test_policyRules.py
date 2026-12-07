@@ -101,8 +101,8 @@ class TestGenerate(unittest.TestCase):
 		text = generate(AccessPlan(Scope.SELF, False)).text
 		self.assertTrue(
 			text.startswith(
-				"// Added by Remote over Tailscale (NVDA add-on): control your own computers\n{\n\t"
-			)
+				"// Added by Remote over Tailscale (NVDA add-on): control your own computers\n{\n\t",
+			),
 		)
 		self.assertIn('\t"ip":  ["tcp:6838"],\n', text)
 		self.assertTrue(text.endswith("},\n"))
@@ -117,7 +117,7 @@ class TestGenerate(unittest.TestCase):
 class TestEquivalence(unittest.TestCase):
 	def setUp(self):
 		self.rules = generate(
-			AccessPlan(Scope.HELPERS, True, ("a@b.c", "d@e.f"), ("m@n.o",), shouldListOffline=True)
+			AccessPlan(Scope.HELPERS, True, ("a@b.c", "d@e.f"), ("m@n.o",), shouldListOffline=True),
 		)
 		self.controller, self.reverse = self.rules.grants
 
@@ -139,7 +139,7 @@ class TestEquivalence(unittest.TestCase):
 				self.assertTrue(isEquivalent(dict(self.controller, ip=ip), self.controller))
 		self.assertFalse(isEquivalent(dict(self.controller, ip=["tcp:22"]), self.controller))
 		self.assertFalse(
-			isEquivalent({k: v for k, v in self.controller.items() if k != "ip"}, self.controller)
+			isEquivalent({k: v for k, v in self.controller.items() if k != "ip"}, self.controller),
 		)
 
 	def test_confirm_must_match(self):
@@ -151,8 +151,8 @@ class TestEquivalence(unittest.TestCase):
 	def test_role_must_match(self):
 		self.assertFalse(
 			isEquivalent(
-				dict(self.reverse, src=self.controller["src"], dst=self.controller["dst"]), self.controller
-			)
+				dict(self.reverse, src=self.controller["src"], dst=self.controller["dst"]), self.controller,
+			),
 		)
 		self.assertFalse(isEquivalent(dict(self.reverse, app={CAPABILITY: [{}]}), self.reverse))
 

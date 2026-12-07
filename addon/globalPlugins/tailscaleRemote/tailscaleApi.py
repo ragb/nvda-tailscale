@@ -249,7 +249,9 @@ class _PipeCancel:
 
 
 def pipeTransport(
-	path: str, timeout: float = DEFAULT_TIMEOUT_SECONDS, pipePath: str = PIPE_PATH
+	path: str,
+	timeout: float = DEFAULT_TIMEOUT_SECONDS,
+	pipePath: str = PIPE_PATH,
 ) -> tuple[int, bytes]:
 	"""GET ``path`` from the LocalAPI over the named pipe, giving up after ``timeout`` seconds."""
 	result: list[tuple[int, bytes]] = []

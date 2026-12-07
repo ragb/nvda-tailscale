@@ -279,7 +279,10 @@ class Hosting:
 		self._checkFirewallOnce()
 
 	def _startGatekeeper(
-		self, state: TailscaleState, addresses: tuple[str, ...], serverPort: int
+		self,
+		state: TailscaleState,
+		addresses: tuple[str, ...],
+		serverPort: int,
 	) -> Gatekeeper:
 		"""Start a gatekeeper on ``addresses`` for the current loopback session."""
 		selfNode = state.selfNode

@@ -51,7 +51,7 @@ def validate_section_selector(strategy: str, selector: object, *, present: bool)
     ):
         raise ValueError(
             "replace-section selector must be a non-empty lowercase anchor "
-            "(letters, numbers, hyphens, underscores; no leading #)"
+            "(letters, numbers, hyphens, underscores; no leading #)",
         )
 
 

@@ -157,7 +157,7 @@ def watchRemoteAccess(
 		rc = _module()
 		_unwatch.append(wrapFunction(rc, "initialize", after=onStarted, onError=onError))
 		_unwatch.append(
-			wrapFunction(rc, "terminate", before=onStopping, after=onStopped, onError=onError)
+			wrapFunction(rc, "terminate", before=onStopping, after=onStopped, onError=onError),
 		)
 	except Exception:  # noqa: BLE001
 		log.exception("Remote over Tailscale: cannot follow Remote Access starting and stopping")

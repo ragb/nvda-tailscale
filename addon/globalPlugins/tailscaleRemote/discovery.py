@@ -146,14 +146,22 @@ def probe(
 		elif msg.get("type") == "nvts_refuse":
 			reason = msg.get("reason")
 			result.append(
-				ProbeResult(isAvailable=False, refusal=reason if isinstance(reason, str) else REFUSE_PROTOCOL)
+				ProbeResult(
+					isAvailable=False,
+					refusal=reason if isinstance(reason, str) else REFUSE_PROTOCOL,
+				),
 			)
 		else:
 			return False
 		return True
 
 	error = _exchange(
-		ip, {"type": "nvts_probe", "version": PROTOCOL_VERSION}, timeout, connect, port, onMessage
+		ip,
+		{"type": "nvts_probe", "version": PROTOCOL_VERSION},
+		timeout,
+		connect,
+		port,
+		onMessage,
 	)
 	if result:
 		return result[0]
@@ -185,8 +193,10 @@ def requestSession(
 			else:
 				outcome.append(
 					SessionAdmit(
-						port=admitPort, channel=channel, hostName=host if isinstance(host, str) else ip
-					)
+						port=admitPort,
+						channel=channel,
+						hostName=host if isinstance(host, str) else ip,
+					),
 				)
 			return True
 		if kind == "nvts_refuse":
@@ -196,7 +206,12 @@ def requestSession(
 		return False
 
 	error = _exchange(
-		ip, {"type": "nvts_hello", "version": PROTOCOL_VERSION}, timeout, connect, port, onMessage
+		ip,
+		{"type": "nvts_hello", "version": PROTOCOL_VERSION},
+		timeout,
+		connect,
+		port,
+		onMessage,
 	)
 	if outcome:
 		return outcome[0]

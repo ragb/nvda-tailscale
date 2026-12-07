@@ -107,7 +107,7 @@ class TestGetState(unittest.TestCase):
 			raise t.PipeNotFoundError(2, "missing")
 
 		self.assertEqual(
-			t.getState(missing, isInstalled=lambda: False).availability, Availability.NOT_INSTALLED
+			t.getState(missing, isInstalled=lambda: False).availability, Availability.NOT_INSTALLED,
 		)
 		self.assertEqual(t.getState(missing, isInstalled=lambda: True).availability, Availability.NOT_RUNNING)
 

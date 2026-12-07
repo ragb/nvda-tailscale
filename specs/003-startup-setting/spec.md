@@ -1,4 +1,4 @@
-﻿# Feature Specification: Allow Control After NVDA Starts
+# Feature Specification: Allow Control After NVDA Starts
 
 **Feature Branch**: `003-startup-setting`
 

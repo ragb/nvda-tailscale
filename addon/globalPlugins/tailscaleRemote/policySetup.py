@@ -134,7 +134,7 @@ def summarizeRules(plan: AccessPlan, rules: GeneratedRuleSet) -> str:
 		return _("Computers are listed even while they are offline.")
 	if len(rules) < 2:
 		return summarize(
-			AccessPlan(plan.scope, plan.shouldConfirm, plan.helpers, plan.helped, shouldListOffline=False)
+			AccessPlan(plan.scope, plan.shouldConfirm, plan.helpers, plan.helped, shouldListOffline=False),
 		)
 	return summarize(plan)
 
@@ -270,7 +270,9 @@ class QuestionsDialog(SettingsDialog):
 		addLabel: str,
 	) -> tuple[nvdaControls.CustomCheckListBox, wx.TextCtrl, wx.Button]:
 		checkList = section.addLabeledControl(
-			listLabel, nvdaControls.CustomCheckListBox, choices=self._people
+			listLabel,
+			nvdaControls.CustomCheckListBox,
+			choices=self._people,
 		)
 		if self._people:
 			checkList.SetSelection(0)

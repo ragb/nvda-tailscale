@@ -43,7 +43,7 @@ def onInstall() -> None:
 			# Translators: Asked when installing the add-on on a computer without Tailscale.
 			"Tailscale is not installed on this computer. Remote over Tailscale needs it to work. "
 			"You can install Tailscale from tailscale.com later.\n\n"
-			"Install the add-on anyway?"
+			"Install the add-on anyway?",
 		),
 		# Translators: Title of the question asked when installing the add-on without Tailscale.
 		_("Remote over Tailscale"),

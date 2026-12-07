@@ -16,7 +16,7 @@ from tailscaleRemote.tailscaleApi import Availability, TailnetComputer, Tailscal
 
 
 def _peer(
-	stableID: str, name: str, *, os: str = "windows", isOnline: bool = True, ip: str = ""
+	stableID: str, name: str, *, os: str = "windows", isOnline: bool = True, ip: str = "",
 ) -> TailnetComputer:
 	return TailnetComputer(
 		stableID=stableID,
