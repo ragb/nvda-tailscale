@@ -169,6 +169,9 @@ class Gatekeeper:
 		errors: list[OSError] = []
 		for addr in self.addresses:
 			sock = socket.socket(_family(addr), socket.SOCK_STREAM)
+			# NVDA sets a default socket timeout at startup (core.py); without this, accept()
+			# would time out after a quiet spell and end the accept loop.
+			sock.settimeout(None)
 			try:
 				sock.setsockopt(
 					socket.SOL_SOCKET, getattr(socket, "SO_EXCLUSIVEADDRUSE", socket.SO_REUSEADDR), 1
@@ -216,6 +219,8 @@ class Gatekeeper:
 			try:
 				conn, addr = listener.accept()
 			except OSError:
+				if self._isRunning:
+					self._log.exception("Gatekeeper: stopped accepting connections")
 				break
 			if not self._slots.acquire(blocking=False):
 				self._logRefusal(str(addr[0]), "too many connections")

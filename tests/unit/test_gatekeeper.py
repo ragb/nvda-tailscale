@@ -354,5 +354,20 @@ class TestLimits(GatekeeperTestBase):
 			s.close()
 
 
+class TestDefaultSocketTimeout(GatekeeperTestBase):
+	"""NVDA sets a default socket timeout at startup; the gatekeeper must keep accepting past it."""
+
+	def setUp(self) -> None:
+		previous = socket.getdefaulttimeout()
+		socket.setdefaulttimeout(0.2)
+		self.addCleanup(socket.setdefaulttimeout, previous)
+		super().setUp()
+
+	def test_still_accepts_after_a_quiet_spell(self):
+		time.sleep(0.5)
+		msgs = self.readAll(self.request({"type": "nvts_probe", "version": 1}))
+		self.assertEqual(msgs[0]["type"], "nvts_available")
+
+
 if __name__ == "__main__":
 	unittest.main()
