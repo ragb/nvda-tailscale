@@ -22,9 +22,8 @@ jobs:
   test:
     name: NVDA ${{ matrix.name }}
     needs: load-matrix
-    # windows-2022 has every Visual Studio component NVDA declares; windows-2025 lacks the Clang
-    # tools NVDA 2026.1 needs.
-    runs-on: windows-2022
+    # Each version builds on the newest image NVDA's own CI uses for it (see nvda-versions.json).
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
@@ -39,6 +38,8 @@ jobs:
         with:
           nvda-ref: ${{ matrix.ref }}
           path: ../nvda
+          # NVDA 2026.1 needs Clang tools the current windows-2025 image does not ship.
+          install-vs-components: ${{ matrix.installVsComponents }}
           github-token: ${{ github.token }}
 
       - name: Run tests against NVDA
