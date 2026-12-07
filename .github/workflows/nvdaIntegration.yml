@@ -38,8 +38,10 @@ jobs:
         with:
           nvda-ref: ${{ matrix.ref }}
           path: ../nvda
-          # NVDA 2026.1 needs Clang tools the current windows-2025 image does not ship.
+          # NVDA 2026.1 builds with Visual Studio 2022 (vsVersion 17) and needs Clang tools the
+          # current windows-2025 image does not ship; that image's latest Visual Studio is 2026.
           install-vs-components: ${{ matrix.installVsComponents }}
+          vs-version: ${{ matrix.vsVersion }}
           github-token: ${{ github.token }}
 
       - name: Run tests against NVDA

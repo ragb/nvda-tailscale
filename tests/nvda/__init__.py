@@ -58,6 +58,24 @@ import languageHandler  # noqa: E402
 # Installs the ``_`` translation function the add-on's modules use.
 languageHandler.setLanguage("en")
 
+# Same order as NVDA's tests: importing some modules (e.g. _remoteClient) before these hits a
+# circular import between speech and nvwave.
+import appModuleHandler  # noqa: E402
+
+appModuleHandler.initialize()
+
+import vision  # noqa: E402
+
+vision.initialize()
+
+import characterProcessing  # noqa: E402
+
+characterProcessing.initialize()
+
+import speech  # noqa: E402
+
+speech.initialize()
+
 # Load the add-on's modules without its package ``__init__``, which needs a running NVDA.
 if "tailscaleRemote" not in sys.modules:
 	_pkg = types.ModuleType("tailscaleRemote")
