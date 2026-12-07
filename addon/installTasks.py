@@ -9,8 +9,8 @@
 
 NVDA runs :func:`onInstall` on a background thread (``systemUtils.ExecAndPump`` in
 ``addonHandler.installAddonBundle``); an exception cancels the installation and removes the
-add-on's files (``addonHandler/__init__.py``, verified in ``release-2026.1`` and
-``release-2026.3.1``). ``MessageDialog.ask`` is thread safe (``gui/message.py``).
+add-on's files (``addonHandler/__init__.py``, verified in ``release-2026.1``,
+``release-2026.3.1`` and ``release-2026.3.2``). ``MessageDialog.ask`` is thread safe (``gui/message.py``).
 """
 
 import os

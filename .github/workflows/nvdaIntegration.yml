@@ -22,7 +22,9 @@ jobs:
   test:
     name: NVDA ${{ matrix.name }}
     needs: load-matrix
-    runs-on: windows-2025
+    # windows-2022 has every Visual Studio component NVDA declares; windows-2025 lacks the Clang
+    # tools NVDA 2026.1 needs.
+    runs-on: windows-2022
     strategy:
       fail-fast: false
       matrix:

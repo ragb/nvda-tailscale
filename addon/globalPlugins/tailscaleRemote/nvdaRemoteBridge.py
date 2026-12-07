@@ -11,7 +11,7 @@
 """The ONLY module that touches NVDA's private ``_remoteClient`` package.
 
 Every NVDA symbol used here was verified in nvaccess/nvda at ``release-2026.1`` and
-``release-2026.3.1``:
+``release-2026.3.1`` (line numbers below), and is unchanged in ``release-2026.3.2``:
 
 - ``_remoteClient._remoteClient``, ``remoteRunning()``, ``initialize()``, ``terminate()``
   (``__init__.py``). They are what start-up, exit and the Remote settings panel call, each

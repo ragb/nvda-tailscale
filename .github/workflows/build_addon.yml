@@ -34,7 +34,7 @@ jobs:
 
     # pyright resolves NVDA's modules from its source (pyproject.toml extraPaths: ../nvda-dev/nvda/source).
     - name: Get NVDA source for type checking
-      run: git clone --depth 1 --branch release-2026.3.1 https://github.com/nvaccess/nvda.git ../nvda-dev/nvda
+      run: git clone --depth 1 --branch release-2026.3.2 https://github.com/nvaccess/nvda.git ../nvda-dev/nvda
 
     - name: Code checks
       run: export PREK_SKIP=no-commit-to-branch; uv run prek run --all-files
