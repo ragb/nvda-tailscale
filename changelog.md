@@ -19,6 +19,8 @@
 * The help explains what Tailscale is and why to use the add-on rather than NVDA's own Connect
   to a Tailscale address.
 * Installing on a computer without Tailscale now asks whether to install anyway.
+* Portuguese (Portugal) and Portuguese (Brazil) translations of the messages and the help, made
+  with AI.
 * Fixed: a computer allowing control stopped answering about 10 seconds after it was turned on,
   so it never appeared in Connect to a Tailscale computer.
 

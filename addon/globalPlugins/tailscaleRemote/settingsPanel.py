@@ -41,7 +41,8 @@ class TailscaleRemotePanel(SettingsPanel):
 		# Translators: Description at the top of the add-on's category in NVDA's Settings dialog.
 		"When Allow control over Tailscale when NVDA starts is checked, people allowed by your tailnet "
 		"policy can control this computer whenever NVDA is running. This takes effect the next time NVDA "
-		"starts. To allow control right now, use Allow control over Tailscale in the Tools menu.",
+		"starts. To allow control right now, use Allow control over Tailscale in the Tailscale submenu "
+		"of NVDA's Remote Access menu.",
 	)
 
 	@override

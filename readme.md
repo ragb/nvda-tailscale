@@ -14,7 +14,7 @@ for personal use. See [tailscale.com](https://tailscale.com).
 
 ## Requirements
 
-* NVDA 2026.1 or later, with Remote Access turned on (the add-on offers to turn it on).
+* NVDA 2026.1 or later, with Remote Access turned on (NVDA Settings → Remote Access).
 * Tailscale for Windows, signed in to the same tailnet on both computers.
 * An NVDA Remote grant in the tailnet policy (see below).
 
@@ -148,7 +148,10 @@ identities and API tokens, and changes to the tailnet policy. Please report prob
 
 ## For developers
 
-The add-on follows the NV Access add-on template. This section is left out of the add-on's help.
+The add-on follows the NV Access add-on template.
+
+Translations (made with AI): Portuguese (Portugal) and Portuguese (Brazil), messages in
+`addon/locale` and help in `addon/doc/pt_PT` and `addon/doc/pt_BR`.
 
 ```text
 uv sync

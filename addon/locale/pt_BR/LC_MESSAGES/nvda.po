@@ -1,0 +1,888 @@
+# Portuguese (Brazil) translation of Remote over Tailscale. Machine translated with AI assistance.
+msgid ""
+msgstr ""
+"Project-Id-Version: 'tailscaleRemote' '2026.12.7'\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Translators: Spoken when this computer's Tailscale key has expired.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:93
+msgid "This computer's Tailscale key has expired. Sign in to Tailscale again."
+msgstr ""
+"A chave do Tailscale deste computador expirou. Entre no Tailscale novamente."
+
+#. Translators: Button that opens the Tailscale app.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:95
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:111
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:136
+msgid "Open &Tailscale"
+msgstr "Abrir o &Tailscale"
+
+#. Translators: Spoken when Tailscale is not installed.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:102
+msgid ""
+"Tailscale is required for Remote over Tailscale, but it is not installed."
+msgstr ""
+"O Remote over Tailscale precisa do Tailscale, mas ele não está instalado."
+
+#. Translators: Button that opens the Tailscale download page.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:104
+msgid "&Download Tailscale"
+msgstr "&Baixar o Tailscale"
+
+#. Translators: Spoken when Tailscale is installed but not connected.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:110
+msgid "Tailscale is not running or not connected."
+msgstr "O Tailscale não está em execução ou não está conectado."
+
+#. Translators: Spoken when Tailscale needs the user to sign in.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:118
+msgid "Tailscale needs you to sign in."
+msgstr "O Tailscale precisa que você entre na sua conta."
+
+#. Translators: Button that opens the Tailscale sign-in page.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:120
+msgid "&Sign in"
+msgstr "&Entrar"
+
+#. Translators: Spoken when the tailnet admin has not yet approved this
+#. computer.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:126
+msgid ""
+"This computer is waiting for approval by your Tailscale network "
+"administrator."
+msgstr ""
+"Este computador está aguardando a aprovação do administrador da sua rede "
+"Tailscale."
+
+#. Translators: Spoken when another Windows account owns the Tailscale
+#. connection.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:131
+msgid "Tailscale is being used by another Windows account on this computer."
+msgstr ""
+"O Tailscale está sendo usado por outra conta do Windows neste computador."
+
+#. Translators: Spoken when the Tailscale client gave an unexpected answer.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:135
+msgid "Could not talk to Tailscale. Try again, or restart the Tailscale app."
+msgstr ""
+"Não foi possível se comunicar com o Tailscale. Tente novamente ou reinicie o"
+" aplicativo Tailscale."
+
+#. Translators: Spoken when the Tailscale policy does not allow controlling a
+#. computer.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:146
+#, python-brace-format
+msgid "You are not allowed to control {name}."
+msgstr "Você não tem permissão para controlar {name}."
+
+#. Translators: Spoken when the person at the other computer declined the
+#. session.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:149
+#, python-brace-format
+msgid "{name} declined."
+msgstr "{name} recusou."
+
+#. Translators: Spoken when nobody answered the prompt on the other computer.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:152
+#, python-brace-format
+msgid "{name} did not answer."
+msgstr "{name} não respondeu."
+
+#. Translators: Spoken when the other computer is already in a Remote session.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:155
+#, python-brace-format
+msgid "{name} is already in a Remote session."
+msgstr "{name} já está em uma sessão remota."
+
+#. Translators: Spoken when the person at the other computer is still being
+#. asked to accept
+#. an earlier request.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:159
+#, python-brace-format
+msgid "{name} is still being asked to accept your earlier request."
+msgstr "{name} ainda está sendo consultado sobre o seu pedido anterior."
+
+#. Translators: Spoken when the other computer could not be reached.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:163
+#, python-brace-format
+msgid "Could not reach {name}. It may not be allowing control over Tailscale."
+msgstr ""
+"Não foi possível alcançar {name}. Talvez não esteja permitindo controle pelo"
+" Tailscale."
+
+#. Translators: Button that opens the add-on help.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:182
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:315
+msgid "&Help"
+msgstr "A&juda"
+
+#. Translators: Close button.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:185
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:316
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:386
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:611
+msgid "Close"
+msgstr "Fechar"
+
+#. Translators: Consent prompt when someone wants to control this computer
+#. over Tailscale.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:217
+#, python-brace-format
+msgid "{user} on {machine} wants to control this computer. Allow?"
+msgstr "{user} em {machine} quer controlar este computador. Permitir?"
+
+#. Translators: Button allowing a Remote over Tailscale session.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:223
+msgid "&Allow"
+msgstr "&Permitir"
+
+#. Translators: Button denying a Remote over Tailscale session.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:229
+msgid "&Deny"
+msgstr "&Negar"
+
+#. Translators: Title of the consent prompt.
+#. Translators: Title of the add-on's category in NVDA's Settings dialog.
+#. Translators: Name of the add-on's input gesture category and menu.
+#. Translators: Title of the question asked when installing the add-on without
+#. Tailscale.
+#. Add-on summary/title, usually the user visible name of the add-on
+#. Translators: Summary/title for this add-on
+#. to be shown on installation and add-on information found in add-on store
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:237
+#: addon\globalPlugins\tailscaleRemote\settingsPanel.py:38
+#: addon\globalPlugins\tailscaleRemote\__init__.py:43 addon\installTasks.py:49
+#: buildVars.py:20
+msgid "Remote over Tailscale"
+msgstr "Remote over Tailscale"
+
+#. Translators: Spoken when the consent prompt closes because nobody answered
+#. in time.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:266
+msgid "No answer. Denied."
+msgstr "Sem resposta. Negado."
+
+#. Translators: Spoken when the person asking to control this computer stopped
+#. asking.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:269
+#, python-brace-format
+msgid "{user} stopped asking."
+msgstr "{user} desistiu do pedido."
+
+#. Translators: Title of the computer list dialog.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:285
+msgid "Connect to a Tailscale computer"
+msgstr "Conectar a um computador Tailscale"
+
+#. Translators: Label of the list of computers.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:298
+msgid "&Computers:"
+msgstr "&Computadores:"
+
+#. Translators: Button that connects to the selected computer.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:308
+msgid "C&onnect"
+msgstr "C&onectar"
+
+#. Translators: Button that refreshes the computer list.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:310
+msgid "&Refresh"
+msgstr "&Atualizar"
+
+#. Translators: Button that opens the tailnet policy setup.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:312
+#: addon\globalPlugins\tailscaleRemote\__init__.py:298
+msgid "Set up &policy..."
+msgstr "Configurar &política..."
+
+#. Translators: Shown while the computer list is loading.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:334
+msgid "Looking for computers…"
+msgstr "Procurando computadores…"
+
+#. Translators: Shown when no computers are shared for NVDA Remote with this
+#. user.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:370
+msgid ""
+"No computers are shared with you for NVDA Remote. Press Set up policy to "
+"share some."
+msgstr ""
+"Nenhum computador está compartilhado com você para o NVDA Remote. Pressione "
+"Configurar política para compartilhar alguns."
+
+#. Translators: Status of a computer that is in another Remote session.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:399
+msgid "busy"
+msgstr "ocupado"
+
+#. Translators: Status of a computer that can be controlled now.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:402
+msgid "online"
+msgstr "online"
+
+#. Translators: Status of an online computer that is not allowing control
+#. right now.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:405
+msgid "not allowing control"
+msgstr "não permite controle"
+
+#. Translators: Status of an offline computer.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:408
+msgid "offline"
+msgstr "offline"
+
+#. Translators: Spoken when a computer disappears from the list.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:444
+#, python-brace-format
+msgid "{name} is no longer available"
+msgstr "{name} não está mais disponível"
+
+#. Translators: Spoken when choosing an offline computer.
+#: addon\globalPlugins\tailscaleRemote\dialogs.py:456
+#, python-brace-format
+msgid "{name} is offline."
+msgstr "{name} está offline."
+
+#. Translators: Spoken when the user ended the hosted session from NVDA's
+#. Remote menu.
+#: addon\globalPlugins\tailscaleRemote\hosting.py:244
+msgid "Allowing control over Tailscale is paused. Turn it on again to resume."
+msgstr ""
+"Permitir controle pelo Tailscale está em pausa. Ative novamente para "
+"retomar."
+
+#. Translators: Reason hosting cannot start.
+#: addon\globalPlugins\tailscaleRemote\hosting.py:259
+msgid "NVDA Remote Access is turned off."
+msgstr "O Acesso Remoto do NVDA está desativado."
+
+#. Translators: Reason hosting cannot start.
+#: addon\globalPlugins\tailscaleRemote\hosting.py:263
+msgid "Another Remote Access session is in progress."
+msgstr "Outra sessão de Acesso Remoto está em andamento."
+
+#. Translators: Reason allowing control cannot start; the details are in the
+#. NVDA log.
+#: addon\globalPlugins\tailscaleRemote\hosting.py:275
+#: addon\globalPlugins\tailscaleRemote\hosting.py:329
+msgid "Could not start. Details are in the NVDA log."
+msgstr "Não foi possível iniciar. Os detalhes estão no log do NVDA."
+
+#. Translators: Spoken when someone stops controlling this computer.
+#: addon\globalPlugins\tailscaleRemote\hosting.py:340
+#: addon\globalPlugins\tailscaleRemote\hosting.py:410
+#, python-brace-format
+msgid "{user} disconnected"
+msgstr "{user} desconectou"
+
+#. Translators: Spoken when a Windows Firewall rule blocks NVDA.
+#: addon\globalPlugins\tailscaleRemote\hosting.py:378
+msgid ""
+"Windows Firewall is blocking NVDA, so others cannot connect. See the add-on "
+"help."
+msgstr ""
+"O Firewall do Windows está bloqueando o NVDA, então outros não conseguem se "
+"conectar. Consulte a ajuda do complemento."
+
+#. Translators: Spoken when someone starts controlling this computer.
+#: addon\globalPlugins\tailscaleRemote\hosting.py:396
+#, python-brace-format
+msgid "{user} on {machine} is now controlling this computer"
+msgstr "{user} em {machine} agora está controlando este computador"
+
+#. Translators: Title of the Set up tailnet policy dialogs.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:54
+msgid "Set up tailnet policy"
+msgstr "Configurar a política da tailnet"
+
+#. Translators: Summary of a policy rule letting the user's own computers
+#. control each other, with confirmation.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:100
+msgid ""
+"Your own computers can control each other. The controlled computer will ask "
+"to accept each time."
+msgstr ""
+"Seus próprios computadores podem controlar uns aos outros. O computador "
+"controlado pedirá para aceitar a cada vez."
+
+#. Translators: Summary of a policy rule letting the user's own computers
+#. control each other.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:105
+msgid "Your own computers can control each other without asking."
+msgstr ""
+"Seus próprios computadores podem controlar uns aos outros sem perguntar."
+
+#. Translators: Summary of a helpers rule with confirmation. {helpers} and
+#. {helped} are lists of people.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:112
+#, python-brace-format
+msgid ""
+"{helpers} can control the computers of {helped}. {helped} will be asked to "
+"accept each time."
+msgstr ""
+"{helpers} podem controlar os computadores de {helped}. {helped} deverá "
+"aceitar a cada vez."
+
+#. Translators: Summary of a helpers rule without confirmation. {helpers} and
+#. {helped} are lists of people.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:117
+#, python-brace-format
+msgid "{helpers} can control the computers of {helped} without asking."
+msgstr "{helpers} podem controlar os computadores de {helped} sem perguntar."
+
+#. Translators: Added to the policy summary when offline computers are also
+#. listed.
+#. Translators: Summary when only the rule listing offline computers is
+#. missing.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:121
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:134
+msgid "Computers are listed even while they are offline."
+msgstr "Os computadores são listados mesmo quando estão offline."
+
+#. Translators: Spoken after the policy rule is copied and the policy editor
+#. is opened.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:146
+msgid ""
+"The rule is on the clipboard. In the policy file editor, find the line that "
+"says \"grants\", go to the end of that list, before the closing bracket, "
+"paste, then press Save. If there is no grants section, see the add-on help."
+msgstr ""
+"A regra está na área de transferência. No editor do arquivo de política, "
+"encontre a linha que diz \"grants\", vá até o fim dessa lista, antes do "
+"colchete de fechamento, cole e pressione Save. Se não houver seção grants, "
+"consulte a ajuda do complemento."
+
+#. Translators: Added to the paste steps when the new rule does not ask to
+#. accept.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:154
+msgid ""
+"If an existing NVDA Remote rule asks to accept, people it covers are still "
+"asked; set \"confirm\" to false there."
+msgstr ""
+"Se uma regra existente do NVDA Remote pedir para aceitar, as pessoas "
+"cobertas por ela continuam sendo consultadas; defina \"confirm\" como false "
+"nessa regra."
+
+#. Translators: Spoken when the rule could not be copied.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:168
+msgid "Could not copy the rule. Use Show rule text instead."
+msgstr "Não foi possível copiar a regra. Use Mostrar o texto da regra."
+
+#. Translators: Spoken after the rule is copied to the clipboard.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:179
+msgid "Rule copied to the clipboard."
+msgstr "Regra copiada para a área de transferência."
+
+#. Translators: Title of the window showing the generated policy rule.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:185
+msgid "Tailnet policy rule"
+msgstr "Regra da política da tailnet"
+
+#. Translators: Label of the choice of what the policy should allow.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:219
+msgid "&Who should be able to control computers?"
+msgstr "&Quem deve poder controlar computadores?"
+
+#. Translators: Choice: the user controls their own computers.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:223
+msgid "I control my own computers"
+msgstr "Eu controlo meus próprios computadores"
+
+#. Translators: Choice: helpers control other people's computers.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:225
+msgid "Helpers control other people's computers"
+msgstr "Ajudantes controlam os computadores de outras pessoas"
+
+#. Translators: Label of the list of helpers (people who control other
+#. computers).
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:235
+msgid "&Helpers"
+msgstr "&Ajudantes"
+
+#. Translators: Label of the field for typing a helper's email address or tag.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:237
+msgid "Add helper by &email or tag"
+msgstr "Adicionar ajudante por &e-mail ou tag"
+
+#. Translators: Button adding the typed helper to the list.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:239
+msgid "&Add"
+msgstr "Adi&cionar"
+
+#. Translators: Label of the list of people whose computers are controlled.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:244
+msgid "People hel&ped"
+msgstr "&Pessoas ajudadas"
+
+#. Translators: Label of the field for typing a helped person's email address
+#. or tag.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:246
+msgid "Add person by e&mail or tag"
+msgstr "Adicionar pessoa por e-&mail ou tag"
+
+#. Translators: Button adding the typed person to the list.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:248
+msgid "A&dd"
+msgstr "Adicio&nar"
+
+#. Translators: Checkbox: the person at the controlled computer must accept
+#. each session.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:256
+msgid "Ask the person at the controlled computer to a&ccept each session"
+msgstr "Pedir à pessoa no computador controlado que aceite cada &sessão"
+
+#. Translators: Checkbox: also list computers while they are offline.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:262
+msgid "Also list computers while they are &offline"
+msgstr "Listar também os computadores quando estiverem &offline"
+
+#. Translators: Spoken after a typed person is added and checked in a list.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:298
+#, python-brace-format
+msgid "{name} added and checked"
+msgstr "{name} adicionado e marcado"
+
+#. Translators: Validation error for a typed helper or person. {entry} is what
+#. was typed.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:340
+#, python-brace-format
+msgid "{entry} is not an email address or tag."
+msgstr "{entry} não é um endereço de e-mail nem uma tag."
+
+#. Translators: Validation error when no helper is checked.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:343
+msgid "Check or add at least one helper."
+msgstr "Marque ou adicione pelo menos um ajudante."
+
+#. Translators: Validation error when no helped person is checked.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:346
+msgid "Check or add at least one person helped."
+msgstr "Marque ou adicione pelo menos uma pessoa ajudada."
+
+#. Translators: Validation error when someone is both a helper and a person
+#. helped.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:349
+#, python-brace-format
+msgid "{entry} cannot be both a helper and a person helped."
+msgstr "{entry} não pode ser ao mesmo tempo ajudante e pessoa ajudada."
+
+#. Translators: Button that copies the rule and opens the Tailscale policy
+#. editor.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:368
+msgid "&Copy and open policy editor"
+msgstr "&Copiar e abrir o editor de políticas"
+
+#. Translators: Button that shows the generated rule text.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:375
+msgid "&Show rule text"
+msgstr "&Mostrar o texto da regra"
+
+#. Translators: Button that applies the rule to the tailnet policy using an
+#. API token.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:382
+msgid "&Apply it for me..."
+msgstr "&Aplicar por mim..."
+
+#. Translators: Spoken after opening the Tailscale keys page.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:403
+msgid ""
+"On the Keys page, choose Generate access token, give it a description, "
+"choose 1 day, generate, copy the token, then come back and paste it here."
+msgstr ""
+"Na página Keys, escolha Generate access token, dê uma descrição, escolha 1 "
+"dia, gere, copie o token e depois volte e cole aqui."
+
+#. Translators: Title of the dialog asking for a Tailscale API access token.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:417
+msgid "Apply policy with an API token"
+msgstr "Aplicar a política com um token de API"
+
+#. Translators: Explanation in the API token dialog.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:425
+msgid ""
+"The add-on needs a Tailscale API access token to change your tailnet policy."
+" It is used once and never saved. The token must belong to a tailnet Owner, "
+"Admin or Network admin."
+msgstr ""
+"O complemento precisa de um token de acesso à API do Tailscale para alterar "
+"a política da sua tailnet. Ele é usado uma vez e nunca é salvo. O token deve"
+" pertencer a um Owner, Admin ou Network admin da tailnet."
+
+#. Translators: Label of the API access token field.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:432
+msgid "API access &token:"
+msgstr "&Token de acesso à API:"
+
+#. Translators: Button explaining how to create an API access token.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:437
+msgid "&How do I get a token?"
+msgstr "&Como obtenho um token?"
+
+#. Translators: Spoken when the pasted text is not an API access token.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:453
+msgid ""
+"That does not look like an API access token. It starts with tskey-api-."
+msgstr "Isso não parece um token de acesso à API. Ele começa com tskey-api-."
+
+#. Translators: Confirmation before changing the tailnet policy. {summary}
+#. describes the rule.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:479
+#, python-brace-format
+msgid ""
+"This will add {n} rule to your tailnet policy: {summary} Everything else in "
+"the policy stays as it is. Apply now?"
+msgstr ""
+"Isso vai adicionar {n} regra(s) à política da sua tailnet: {summary} Todo o "
+"resto da política continua como está. Aplicar agora?"
+
+#. Translators: Spoken while the add-on reads the tailnet policy.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:498
+msgid "Reading your tailnet policy…"
+msgstr "Lendo a política da sua tailnet…"
+
+#. Translators: Added when the user chose not to ask, but the policy has a
+#. rule that asks.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:530
+msgid ""
+"Your policy also has an NVDA Remote rule that asks to accept. Where both "
+"apply, people are still asked. To stop that, set \"confirm\" to false in "
+"that rule."
+msgstr ""
+"Sua política também tem uma regra do NVDA Remote que pede para aceitar. Onde"
+" as duas se aplicam, as pessoas continuam sendo consultadas. Para evitar "
+"isso, defina \"confirm\" como false nessa regra."
+
+#. Translators: Outcome: saved, but Tailscale returned different text.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:541
+msgid ""
+"Policy updated, but Tailscale changed its formatting. Please review it in "
+"the admin console."
+msgstr ""
+"Política atualizada, mas o Tailscale mudou a formatação. Revise-a no console"
+" de administração."
+
+#. Translators: Outcome: the policy was saved.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:546
+msgid ""
+"Policy updated. Computers allowed by it can now use Remote over Tailscale."
+msgstr ""
+"Política atualizada. Os computadores permitidos por ela já podem usar o "
+"Remote over Tailscale."
+
+#. Translators: Outcome: the policy already contains the rule.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:549
+msgid "Your policy already allows this. Nothing was changed."
+msgstr "Sua política já permite isso. Nada foi alterado."
+
+#. Translators: Outcome: the user said No.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:552
+msgid "Nothing was changed."
+msgstr "Nada foi alterado."
+
+#. Translators: Outcome: the policy is managed elsewhere, for example in git.
+#. {link} is where.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:556
+#, python-brace-format
+msgid ""
+"Your tailnet policy is managed outside the admin console, at {link}. Add the"
+" rule there instead."
+msgstr ""
+"A política da sua tailnet é gerenciada fora do console de administração, em "
+"{link}. Adicione a regra lá."
+
+#. Translators: Outcome: the policy is managed elsewhere, for example in git.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:561
+msgid ""
+"Your tailnet policy is managed outside the admin console. Add the rule there"
+" instead."
+msgstr ""
+"A política da sua tailnet é gerenciada fora do console de administração. "
+"Adicione a regra lá."
+
+#. Translators: Outcome: Tailscale rejected the token.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:564
+msgid "The token was not accepted. It may be mistyped or expired."
+msgstr ""
+"O token não foi aceito. Ele pode estar digitado errado ou ter expirado."
+
+#. Translators: Outcome: the token's user may not edit the policy.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:567
+msgid ""
+"This token cannot change the policy. It needs the Owner, Admin or Network "
+"admin role."
+msgstr ""
+"Este token não pode alterar a política. Ele precisa da função Owner, Admin "
+"ou Network admin."
+
+#. Translators: Outcome: someone else saved the policy meanwhile.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:571
+msgid ""
+"Someone changed the policy just now. Nothing was overwritten. Try again?"
+msgstr ""
+"Alguém acabou de alterar a política. Nada foi sobrescrito. Tentar novamente?"
+
+#. Translators: Outcome: Tailscale rejected the new policy. {message} is
+#. Tailscale's reason.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:575
+#, python-brace-format
+msgid "Tailscale rejected the change: {message}. Nothing was saved."
+msgstr "O Tailscale rejeitou a alteração: {message}. Nada foi salvo."
+
+#. Translators: Outcome: no connection to Tailscale.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:578
+msgid "Could not reach Tailscale. Nothing was saved."
+msgstr "Não foi possível alcançar o Tailscale. Nada foi salvo."
+
+#. Translators: Outcome: the connection dropped while saving.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:582
+msgid ""
+"The connection was lost while saving, so the result is unknown. Check the "
+"policy in the admin console."
+msgstr ""
+"A conexão caiu durante o salvamento, então o resultado é desconhecido. "
+"Verifique a política no console de administração."
+
+#. Translators: Outcome: other Tailscale errors. {detail} is the reason.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:587
+#, python-brace-format
+msgid ""
+"Tailscale could not complete the request ({detail}). Nothing was saved."
+msgstr ""
+"O Tailscale não conseguiu concluir a solicitação ({detail}). Nada foi salvo."
+
+#. Translators: Button re-running the apply from a fresh read of the policy.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:600
+msgid "&Try again"
+msgstr "&Tentar novamente"
+
+#. Translators: Button that falls back to copying the rule.
+#: addon\globalPlugins\tailscaleRemote\policySetup.py:607
+msgid "&Copy rule instead"
+msgstr "&Copiar a regra em vez disso"
+
+#. Translators: Description at the top of the add-on's category in NVDA's
+#. Settings dialog.
+#: addon\globalPlugins\tailscaleRemote\settingsPanel.py:42
+msgid ""
+"When Allow control over Tailscale when NVDA starts is checked, people "
+"allowed by your tailnet policy can control this computer whenever NVDA is "
+"running. This takes effect the next time NVDA starts. To allow control right"
+" now, use Allow control over Tailscale in the Tailscale submenu of NVDA's "
+"Remote Access menu."
+msgstr ""
+"Com Permitir controle pelo Tailscale quando o NVDA iniciar marcado, as "
+"pessoas permitidas pela política da sua tailnet podem controlar este "
+"computador sempre que o NVDA estiver em execução. Isso vale a partir da "
+"próxima vez que o NVDA iniciar. Para permitir controle agora, use Permitir "
+"controle pelo Tailscale no submenu Tailscale do menu Acesso remoto do NVDA."
+
+#. Translators: Checkbox in Settings: allow control over Tailscale each time
+#. NVDA starts.
+#: addon\globalPlugins\tailscaleRemote\settingsPanel.py:55
+msgid "Allow control over Tailscale when NVDA &starts"
+msgstr "Permitir controle pelo Tailscale quando o NVDA &iniciar"
+
+#. Translators: Label of a setting: how many seconds the prompt asking whether
+#. to accept
+#. someone controlling this computer waits for an answer before denying.
+#: addon\globalPlugins\tailscaleRemote\settingsPanel.py:61
+msgid ""
+"Seconds to &wait for an answer before denying a request to control this "
+"computer"
+msgstr ""
+"Segundos para &aguardar uma resposta antes de negar um pedido para controlar"
+" este computador"
+
+#. Translators: Menu item that opens the list of Tailscale computers.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:144
+msgid "&Connect to a Tailscale computer..."
+msgstr "&Conectar a um computador Tailscale..."
+
+#. Translators: Checkable menu item allowing this computer to be controlled
+#. over Tailscale.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:152
+msgid "&Allow control over Tailscale"
+msgstr "&Permitir controle pelo Tailscale"
+
+#. Translators: Menu item that opens the tailnet policy setup.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:162
+msgid "Set up tailnet &policy..."
+msgstr "Configurar a política da &tailnet..."
+
+#. Translators: Menu item that opens the add-on help.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:170
+msgid "Remote over Tailscale &help"
+msgstr "A&juda do Remote over Tailscale"
+
+#. Translators: Name of the add-on's submenu in NVDA's Remote Access menu.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:180
+msgid "&Tailscale"
+msgstr "&Tailscale"
+
+#. Translators: Shown when NVDA's internals do not match what the add-on
+#. expects.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:229
+msgid "Remote over Tailscale is unavailable with this NVDA version."
+msgstr "O Remote over Tailscale não está disponível nesta versão do NVDA."
+
+#. Translators: Asked when NVDA Remote Access is off.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:242
+msgid "NVDA Remote Access is turned off. Turn it on?"
+msgstr "O Acesso Remoto do NVDA está desativado. Ativar?"
+
+#. Translators: Spoken after turning on NVDA Remote Access.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:248
+msgid "Remote Access turned on"
+msgstr "Acesso Remoto ativado"
+
+#. Translators: Spoken when already controlling another computer.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:260
+msgid "A Remote Access session is already in progress. Disconnect first."
+msgstr ""
+"Uma sessão de Acesso Remoto já está em andamento. Desconecte primeiro."
+
+#. Translators: Spoken while connecting to a computer.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:274
+#, python-brace-format
+msgid "Connecting to {name}"
+msgstr "Conectando a {name}"
+
+#. Translators: Spoken while the other computer's user is asked to accept.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:278
+#, python-brace-format
+msgid "Waiting for {name} to accept"
+msgstr "Aguardando {name} aceitar"
+
+#. Translators: Description of the command toggling whether this computer can
+#. be controlled.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:332
+msgid "Turns allowing control of this computer over Tailscale on or off"
+msgstr "Ativa ou desativa permitir o controle deste computador pelo Tailscale"
+
+#. Translators: Spoken when this computer starts allowing control over
+#. Tailscale.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:351
+msgid "Allowing control over Tailscale"
+msgstr "Permitindo controle pelo Tailscale"
+
+#. Translators: Spoken when allowing control is turned on only until NVDA
+#. restarts.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:354
+msgid "Allowing control over Tailscale until NVDA restarts"
+msgstr "Permitindo controle pelo Tailscale até o NVDA reiniciar"
+
+#. Translators: Spoken when this computer stops allowing control over
+#. Tailscale.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:358
+msgid "No longer allowing control over Tailscale"
+msgstr "Não está mais permitindo controle pelo Tailscale"
+
+#. Translators: Description of the command reporting Remote over Tailscale
+#. status.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:369
+msgid "Reports the Remote over Tailscale status"
+msgstr "Informa o status do Remote over Tailscale"
+
+#. Translators: Status when the add-on is inactive.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:374
+msgid "Remote over Tailscale is unavailable."
+msgstr "O Remote over Tailscale não está disponível."
+
+#. Translators: Status: control is allowed automatically each time NVDA
+#. starts.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:381
+msgid "Allowed automatically when NVDA starts."
+msgstr "Permitido automaticamente quando o NVDA inicia."
+
+#. Translators: Status: which computer is being controlled.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:385
+#, python-brace-format
+msgid "Controlling {name}."
+msgstr "Controlando {name}."
+
+#. Translators: Status: Tailscale connected, with this computer's name.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:402
+#, python-brace-format
+msgid "Tailscale connected as {name}."
+msgstr "Tailscale conectado como {name}."
+
+#. Translators: Status: not allowing control.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:410
+msgid "Not allowing control over Tailscale."
+msgstr "Não está permitindo controle pelo Tailscale."
+
+#. Translators: Status: who is controlling this computer.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:415
+#, python-brace-format
+msgid "Being controlled by {names}."
+msgstr "Sendo controlado por {names}."
+
+#. Translators: Status: allowing control and waiting for connections.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:417
+msgid "Allowing control over Tailscale."
+msgstr "Permitindo controle pelo Tailscale."
+
+#. Translators: Status: hosting paused.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:420
+msgid "Allowing control over Tailscale is paused."
+msgstr "Permitir controle pelo Tailscale está em pausa."
+
+#. Translators: Status: hosting will resume after the current session.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:423
+msgid "Allowing control over Tailscale resumes when this session ends."
+msgstr ""
+"Permitir controle pelo Tailscale será retomado quando esta sessão terminar."
+
+#. Translators: Status: hosting waiting, with the reason.
+#: addon\globalPlugins\tailscaleRemote\__init__.py:425
+#, python-brace-format
+msgid "Allowing control over Tailscale is waiting: {reason}"
+msgstr "Permitir controle pelo Tailscale está aguardando: {reason}"
+
+#. Translators: Asked when installing the add-on on a computer without
+#. Tailscale.
+#: addon\installTasks.py:44
+msgid ""
+"Tailscale is not installed on this computer. Remote over Tailscale needs it to work. You can install Tailscale from tailscale.com later.\n"
+"\n"
+"Install the add-on anyway?"
+msgstr ""
+"O Tailscale não está instalado neste computador. O Remote over Tailscale precisa dele para funcionar. Você pode instalar o Tailscale de tailscale.com depois.\n"
+"\n"
+"Instalar o complemento mesmo assim?"
+
+#. Add-on description
+#. Translators: Long description to be shown for this add-on on add-on
+#. information from add-on store
+#: buildVars.py:23
+msgid ""
+"Use NVDA Remote Access directly between your computers on a Tailscale network, without a relay server.\n"
+"Who may control which computer is decided by your Tailscale access policy.\n"
+"Developed mostly with an AI coding assistant, directed by an experienced developer who reviewed the critical code by hand."
+msgstr ""
+"Use o Acesso Remoto do NVDA diretamente entre seus computadores em uma rede Tailscale, sem servidor intermediário.\n"
+"Quem pode controlar qual computador é decidido pela política de acesso do Tailscale.\n"
+"Desenvolvido principalmente com um assistente de programação de IA, dirigido por um desenvolvedor experiente que revisou à mão o código crítico."
+
+#. Brief changelog for this version
+#. Translators: what's new content for the add-on version to be shown in the
+#. add-on store
+#: buildVars.py:30
+msgid ""
+"The add-on's menu is now a Tailscale submenu in NVDA's Remote Access menu, "
+"shown while Remote Access is on. New settings: Allow control over Tailscale "
+"when NVDA starts, and how long to wait for an answer. Fixed a computer "
+"allowing control that stopped answering after about 10 seconds. Portuguese "
+"(Portugal and Brazil) translations."
+msgstr ""
+"O menu do complemento agora é um submenu Tailscale no menu Acesso remoto do "
+"NVDA, visível enquanto o Acesso Remoto está ativo. Novas configurações: "
+"Permitir controle pelo Tailscale quando o NVDA iniciar, e quanto tempo "
+"aguardar uma resposta. Corrigido: um computador que permitia controle parava"
+" de responder após cerca de 10 segundos. Traduções para português (Portugal "
+"e Brasil)."
