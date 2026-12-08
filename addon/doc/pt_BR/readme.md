@@ -16,7 +16,7 @@ acessar o quê. É gratuito para uso pessoal. Veja [tailscale.com](https://tails
 
 ## Requisitos
 
-* NVDA 2026.1 ou posterior, com o Acesso Remoto ativado (Configurações do NVDA → Acesso remoto).
+* NVDA 2026.3 ou posterior, com o Acesso Remoto ativado (Configurações do NVDA → Acesso remoto).
 * Tailscale para Windows, conectado à mesma tailnet nos dois computadores.
 * Uma regra (grant) do NVDA Remote na política da tailnet (veja abaixo).
 

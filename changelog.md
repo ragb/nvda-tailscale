@@ -1,5 +1,6 @@
 ## 2026.12.7
 
+* Requires NVDA 2026.3 or later (was 2026.1).
 * New "Remote over Tailscale" category in NVDA's Settings with "Allow control over Tailscale when NVDA starts".
 * The Allow control over Tailscale menu item now applies until NVDA restarts. If you had it on,
   the new startup option is turned on for you, so nothing changes.

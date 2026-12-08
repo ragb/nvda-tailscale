@@ -1,14 +1,11 @@
 <!--
 Sync Impact Report
-- Version change: 1.1.0 → 1.2.0 (MINOR: materially expanded guidance)
+- Version change: 1.2.0 → 1.3.0 (MINOR: materially changed constraint)
 - Modified principles: none
-- Modified sections: Technical Constraints — added "use NVDA's GUI helpers, don't invent" rule
-  (guiHelper, MessageDialog, SettingsPanel, nvdaControls, runScriptModalDialog/prePopup;
-  raw wx only when no helper exists, justified in the plan)
+- Modified sections: Technical Constraints — minimum NVDA version raised from 2026.1 to 2026.3
 - Added sections: none
 - Removed sections: none
-- Follow-up TODOs: review feature 001 UI (dialogs.py computer list, Tools menu setting) against
-  this rule
+- Follow-up TODOs: none
 -->
 
 # NVDA Tailscale Constitution
@@ -105,8 +102,8 @@ Rationale: a remote session gives full control of a user's computer; exposure mu
 - Platform: Windows, running inside NVDA. Minimum and last-tested NVDA versions MUST be set in
   `buildVars.py` and kept in line with the NVDA versions whose `_remoteClient` code was verified
   (Principle II).
-- Only recent NVDA versions are supported. The minimum is NVDA 2026.1 (the first release on
-  Python 3.13, matching the add-on template). The add-on MUST NOT carry compatibility code,
+- Only recent NVDA versions are supported. The minimum is NVDA 2026.3 (raised from 2026.1, the
+  first release on Python 3.13, so that CI can build and test every supported version). The add-on MUST NOT carry compatibility code,
   shims or version branches for older NVDA releases. Raising the minimum version to adopt a
   newer NVDA API is allowed and preferred over working around an older one; each raise is noted
   in the changelog.
@@ -151,4 +148,4 @@ This constitution overrides other project practices. Amendments are made through
 All specs, plans and reviews MUST check compliance; any violation MUST be justified in the plan's
 Complexity Tracking section or fixed. Principle III cannot be waived by justification.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-07
+**Version**: 1.3.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-08

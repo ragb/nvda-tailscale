@@ -14,7 +14,7 @@ for personal use. See [tailscale.com](https://tailscale.com).
 
 ## Requirements
 
-* NVDA 2026.1 or later, with Remote Access turned on (NVDA Settings → Remote Access).
+* NVDA 2026.3 or later, with Remote Access turned on (NVDA Settings → Remote Access).
 * Tailscale for Windows, signed in to the same tailnet on both computers.
 * An NVDA Remote grant in the tailnet policy (see below).
 

@@ -27,7 +27,7 @@ Developed mostly with an AI coding assistant, directed by an experienced develop
 	addon_version="2026.12.7",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store
-	addon_changelog=_("""The add-on's menu is now a Tailscale submenu in NVDA's Remote Access menu, shown while Remote Access is on. New settings: Allow control over Tailscale when NVDA starts, and how long to wait for an answer. Fixed a computer allowing control that stopped answering after about 10 seconds. Portuguese (Portugal and Brazil) translations."""),
+	addon_changelog=_("""The add-on's menu is now a Tailscale submenu in NVDA's Remote Access menu, shown while Remote Access is on. New settings: Allow control over Tailscale when NVDA starts, and how long to wait for an answer. Fixed a computer allowing control that stopped answering after about 10 seconds. Portuguese (Portugal and Brazil) translations. Now requires NVDA 2026.3 or later."""),
 	# Author(s)
 	addon_author="Rui Batista <ruiandrebatista@gmail.com>",
 	# URL for the add-on documentation support
@@ -37,7 +37,7 @@ Developed mostly with an AI coding assistant, directed by an experienced develop
 	# Documentation file name
 	addon_docFileName="readme.html",
 	# Minimum NVDA version supported (e.g. "2019.3.0", minor version is optional)
-	addon_minimumNVDAVersion="2026.1",
+	addon_minimumNVDAVersion="2026.3",
 	# Last NVDA version supported/tested (e.g. "2024.4.0", ideally more recent than minimum version)
 	addon_lastTestedNVDAVersion="2026.3.2",
 	# Add-on update channel (default is None, denoting stable releases,
