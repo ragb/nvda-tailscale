@@ -1,13 +1,6 @@
 {
   "versions": [
     {
-      "name": "2026.1",
-      "ref": "release-2026.1",
-      "runner": "windows-2025",
-      "installVsComponents": true,
-      "vsVersion": "17"
-    },
-    {
       "name": "2026.3.2",
       "ref": "release-2026.3.2",
       "runner": "windows-2025-vs2026",
