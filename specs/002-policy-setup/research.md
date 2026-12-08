@@ -128,3 +128,6 @@ Scenario 0 passes. Story 1 does not depend on it (Constitution III).
 There is one runtime safeguard. The save response returns the saved policy, and the add-on
 checks that it equals the text it sent, ignoring line-ending differences. If not, it warns the
 user to review the policy in the admin console.
+
+**Result**: passed. The user reported on 2026-12-08 that the manual checks (quickstart
+Scenarios 0–5) were all good.

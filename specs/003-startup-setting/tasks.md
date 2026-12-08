@@ -62,7 +62,7 @@ Paths are relative to the repository root; the package is `addon/globalPlugins/t
 - [X] T009 [P] Update readme.md: "Let others control this computer" explains the menu toggle (until NVDA restarts) and the Settings option; update the feature 001 UI contract in specs/001-tailscale-remote/contracts/ui.md to point to this feature
 - [X] T010 [P] Add a 2026.12.7 entry to changelog.md and set `addon_version` and `addon_changelog` in buildVars.py
 - [X] T011 Run ruff, ruff format check, pyright, the unit tests, `uv run scons` and `uv run scons pot`; check every new string has a translator comment
-- [ ] T012 Manual validation by the user: quickstart.md Scenarios 1–4
+- [X] T012 Manual validation by the user: quickstart.md Scenarios 1–4
 
 ---
 

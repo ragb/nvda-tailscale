@@ -180,7 +180,7 @@ join, with consent when the grant says so.
 - [X] T027 [P] Make every user-facing string translatable with `_()` and translator comments, and run the template's l10n checks (FR-020)
 - [X] T028 [P] Update `changelog.md` for 0.1.0 with the minimum NVDA 2026.1 note (Constitution: Technical Constraints)
 - [X] T029 Run `uv run ruff check .`, `uv run ruff format --check .`, `uv run pyright`, `uv run python -m unittest discover -s tests` and `uv run scons`, and fix any findings
-- [ ] T030 Follow quickstart.md scenarios 1–6 by hand on two Windows machines with NVDA (needs the user; report results)
+- [X] T030 Follow quickstart.md scenarios 1–6 by hand on two Windows machines with NVDA (needs the user; report results)
 
 ---
 

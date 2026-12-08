@@ -50,7 +50,7 @@ duplicated; fallback via the hosting poll.
 - [X] T011 [P] Update readme.md: "Use" names Tools → Remote Access and says items appear only while Remote Access is on; add a short "Why not NVDA's own Connect?" section (FR-012, FR-013, research R6)
 - [X] T012 [P] Add changelog entries for the menu move in changelog.md
 - [X] T013 Run unittest, ruff, pyright, check every new string has a translator comment (`uv run scons pot`), build with `uv run scons` and open the installer
-- [ ] T014 Manual validation: quickstart.md Scenarios 1–4 with NVDA and speech (user)
+- [X] T014 Manual validation: quickstart.md Scenarios 1–4 with NVDA and speech (user)
 
 ## Dependencies
 

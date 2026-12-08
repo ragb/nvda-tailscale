@@ -97,7 +97,7 @@ All source paths are relative to the repository root. The add-on package is
 - [X] T025 [P] Add a 0.2.0 entry to changelog.md and bump `addon_version` to 0.2.0 in buildVars.py
 - [X] T026 Constitution 1.2.0 follow-up: in addon/globalPlugins/tailscaleRemote/dialogs.py label the `ComputerListDialog` list with `addLabeledControl`, and record in plan.md whether "Allow control" moves to a settings panel (deferred if it changes 001's UX contract)
 - [X] T027 Run `uv run ruff check .`, `uv run ruff format --check .`, `uv run pyright`, the unit tests and `uv run scons`; check that translator comments sit directly above each `_(` and that no `tskey-api` value appears in any source, log call or test fixture outside obvious fake tokens
-- [ ] T028 Manual validation by the user: quickstart.md Scenarios 0–5, recording the S1 result in research.md
+- [X] T028 Manual validation by the user: quickstart.md Scenarios 0–5, recording the S1 result in research.md
 
 ---
 
